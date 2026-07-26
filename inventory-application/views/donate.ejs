@@ -1,0 +1,79 @@
+<!-- views/createUser.ejs -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <%- include('./partials/navbar', {links: links}) %>
+
+    <h1><%= title %></h1>
+    <p class="back-link">
+      Create username at <a href="/contact">Contact</a> page
+    </p>
+    <%- include("partials/errors.ejs") %>
+    <form action="/donate" method="POST" class="donate-form">
+      <label for="usernames" class="form-label">Usernames: </label>
+      <select id="usernames" name="usernames" class="form-select">
+        <% usernames.forEach(username => { %>
+        <option value="<%= username.id %>"><%= username.username %></option>
+        <% }) %>
+      </select>
+
+      <label for="name" class="form-label">Gift Name: </label>
+      <input
+        type="text"
+        name="name"
+        id="name"
+        value="<%= data ? data.name : '' %>"
+        required
+        class="form-input"
+      />
+
+      <label for="description" class="form-label">Description: </label>
+      <textarea
+        id="description"
+        name="description"
+        rows="5"
+        cols="30"
+        placeholder="Write a short description about the gift..."
+        required
+        class="form-textarea"
+      >
+        <%= data && data.description ? data.description : '' %>
+      </textarea>
+
+      <label for="price" class="form-label">Price: </label>
+      <input
+        type="number"
+        name="price"
+        id="price"
+        step="0.01"
+        value="<%= data ? data.price : '' %>"
+        required
+        class="form-input"
+      />
+
+      <label for="age_group" class="form-label">Age Group: </label>
+      <select id="age_group" name="age_group" class="form-select">
+        <option value="Infants (0-2 years)">Infants (0-2 years)</option>
+        <option value="Toddlers (3-5 years)">Toddlers (3-5 years)</option>
+        <option value="Kids (6-11 years)">Kids (6-11 years)</option>
+        <option value="Teens (12+ years)">Teens (12+ years)</option>
+      </select>
+
+      <label for="category" class="form-label">Category: </label>
+      <select id="category" name="category" class="form-select">
+        <% categories.forEach(category => { %>
+        <option value="<%= category.id %>"><%= category.name %></option>
+        <% }) %>
+      </select>
+
+      <button type="submit" class="form-submit-btn">Submit</button>
+    </form>
+
+    <a href="/" class="back-link">Back to home</a>
+    <%- include('partials/footer.ejs') %>
+  </body>
+</html>

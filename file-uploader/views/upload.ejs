@@ -1,0 +1,107 @@
+<!-- views/upload.ejs -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Upload File</title>
+    <!-- <link rel="stylesheet" href="/styles.css" /> -->
+    <script>
+      // JavaScript to toggle the edit form visibility
+      function toggleEditForm(folderId) {
+        const form = document.getElementById(`edit-form-${folderId}`);
+        form.style.display = form.style.display === "none" ? "inline" : "none";
+      }
+    </script>
+  </head>
+  <body>
+    <div class="middle">
+      <%- include('./partials/navbar') %>
+      <br />
+      <h1>Upload a File</h1>
+      <br />
+
+      <!-- Display Folders -->
+      <h2>Your Folders</h2>
+      <ul>
+        <% folders.forEach((folder, index) => { %>
+        <li>
+          <a href="/upload/<%= folder.id %>"><%= folder.name %></a>
+
+          <% if (index !== 0) { %>
+          <!-- Add Edit and Delete for all except the first folder -->
+          <!-- Edit and Delete Buttons -->
+          <a href="#" class="button" onclick="toggleEditForm(<%= folder.id %>)"
+            >Edit</a
+          >
+          <form
+            action="/upload/folder/<%= folder.id %>/delete"
+            method="POST"
+            style="display: inline"
+          >
+            <button type="submit" class="button">Delete</button>
+          </form>
+
+          <!-- Edit Folder Form (Hidden by default) -->
+          <form
+            id="edit-form-<%= folder.id %>"
+            action="/upload/folder/<%= folder.id %>/edit"
+            method="POST"
+            style="display: none; margin-left: 10px"
+          >
+            <input
+              type="text"
+              name="name"
+              value="<%= folder.name %>"
+              placeholder="New folder name"
+              required
+            />
+            <button type="submit">Save</button>
+          </form>
+          <% } %>
+        </li>
+        <% }) %>
+      </ul>
+
+      <h2>Create New Folder</h2>
+      <form action="/upload/folder" method="POST">
+        <label for="folderName">Folder Name:</label>
+        <input type="text" id="folderName" name="name" required />
+        <button type="submit">Create Folder</button>
+      </form>
+
+      <!-- Display Files in Current Folder -->
+      <% if (currentFolder) { %>
+      <h2>Files in <%= currentFolder.name %></h2>
+      <ul>
+        <% files.forEach(file => { %>
+        <li>
+          <%= file.name %>
+          <!-- Add a view link -->
+          <a href="/upload/file/<%= file.id %>">View</a>
+        </li>
+        <% }) %>
+      </ul>
+      <% } else if (!currentFolder && folders.length > 0) { %>
+      <h2>Folder not found or does not belong to you.</h2>
+      <% } else { %>
+      <h2>Select a folder to view files</h2>
+      <% } %>
+
+      <!-- Messages for upload -->
+      <%- include("partials/errors.ejs") %>
+
+      <!-- Upload Form -->
+      <form
+        action="/upload<%= currentFolder ? '/' + currentFolder.id : '' %>"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <label for="file">Choose a file to upload:</label>
+        <input type="file" id="file" name="file" required />
+        <button type="submit">Upload</button>
+      </form>
+
+      <br />
+    </div>
+    <%- include('partials/footer.ejs') %>
+  </body>
+</html>

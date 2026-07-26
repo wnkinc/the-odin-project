@@ -1,0 +1,36 @@
+<header class="header">
+  <nav class="navbar">
+    <div class="logo-search">
+      <a href="/" class="logo"><img src="/imgs/WK.png" alt="wk logo" /></a>
+      <!-- New container wrapping the search bar and results -->
+      <div class="search-container">
+        <div class="search-bar">
+          <input
+            type="text"
+            placeholder="Search articles..."
+            aria-label="Search articles"
+            id="searchInput"
+          />
+        </div>
+        <div id="search-results"></div>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li class="sign-in-link">
+        <a
+          href="https://us-east-1ychprt5hz.auth.us-east-1.amazoncognito.com/login?client_id=7qkfnqt9m06hugfi6093ksvar5&response_type=code&scope=email+openid&redirect_uri=https%3A%2F%2Fapi.bywk.dev%2Fauth%2Fcallback"
+          >Sign In</a
+        >
+      </li>
+      <li>
+        <a
+          href="https://us-east-1ychprt5hz.auth.us-east-1.amazoncognito.com/signup?client_id=7qkfnqt9m06hugfi6093ksvar5&redirect_uri=https%3A%2F%2Fapi.bywk.dev%2Fauth%2Fcallback&response_type=code&scope=email+openid"
+          class="btn-create-account"
+        >
+          Create Account
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

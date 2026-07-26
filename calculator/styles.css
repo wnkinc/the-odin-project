@@ -1,0 +1,61 @@
+body {
+    height: 100vh;  
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+div {
+    display: flex;
+    background-color: black;
+}
+
+button {
+    flex: 1;
+    border-radius: 10px;
+}
+
+.container {
+    border: 2px solid black;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 400px;
+    width: 300px;
+    padding: 2px;
+    flex-shrink: 0;
+    border-radius: 15px;
+}
+
+.display {
+    flex-direction: row-reverse;
+    font-size: 60px;
+    text-align: right;
+    background-color: black;
+    color: white;
+    padding: 4px 12px;
+    overflow: auto;
+}
+
+.container > div {
+    flex: 1;
+    gap: 2px;
+}
+
+.left {
+    background-color: orange;
+}
+
+.zero {
+    flex: 2.31;
+    background-color: rgb(179, 179, 179);
+}
+
+.gray {
+    background-color: rgb(179, 179, 179);
+}
+
+.darkGray {
+    background: rgb(115, 114, 114);
+}

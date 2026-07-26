@@ -1,0 +1,32 @@
+{
+  "name": "blog-frontend-user",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/wnkinc/Blog-Frontend-User.git"
+  },
+  "author": "wes",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/wnkinc/Blog-Frontend-User/issues"
+  },
+  "homepage": "https://github.com/wnkinc/Blog-Frontend-User#readme",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "axios": "^1.7.9",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "form-data": "^4.0.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "multer-s3": "^3.0.1"
+  }
+}

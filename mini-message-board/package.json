@@ -1,0 +1,28 @@
+{
+  "name": "odin-mini_message_board",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/wnkinc/odin-mini_message_board.git"
+  },
+  "author": "wes",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/wnkinc/odin-mini_message_board/issues"
+  },
+  "homepage": "https://github.com/wnkinc/odin-mini_message_board#readme",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "express-async-handler": "^1.2.0",
+    "express-validator": "^7.2.0",
+    "pg": "^8.13.1"
+  }
+}

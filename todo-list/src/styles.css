@@ -1,0 +1,250 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background-color: #f4f4f4;
+}
+
+.container {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main projects";
+  grid-template-columns: 300px 1fr 250px;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  width: 90%;
+  max-width: 1200px;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.header {
+  grid-area: header;
+  background-color: #333;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background-color: #eee;
+  padding: 20px;
+  border-right: 1px solid #ccc;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  grid-area: main;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+}
+
+#todoForm,
+#projectForm {
+  display: flex;
+  flex-direction: column;
+}
+
+#notes,
+#pNotes {
+  height: 100px;
+  resize: vertical;
+  /* Allows users to resize the textarea vertically */
+  margin-bottom: 15px;
+}
+
+#todoForm input,
+#projectForm input,
+#todoForm select,
+#projectForm select,
+#todoForm button,
+#projectForm button,
+.addButton,
+.addProject {
+  margin-bottom: 15px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+#todoForm button,
+#projectForm button,
+.addButton,
+.addProject {
+  background-color: #333;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+#todoForm button:hover,
+#projectForm button:hover,
+.addButton:hover,
+.addProject:hover {
+  background-color: #555;
+}
+
+/* *********************************************************** */
+
+.projectMain {
+  grid-area: projects;
+
+}
+
+.projectList {
+  background-color: #333;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 15px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+
+  overflow: auto;   /* Adds a scrollbar if content overflows */
+  height: 40px; /* Set a maximum height to restrict the container size */
+}
+
+.projectList:hover {
+  background-color: #555;
+}
+
+.projectTitle {
+  margin-bottom: 15px;
+  padding: 10px;
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 600;
+  border: 1px solid #ccc;
+  color: #333;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+
+  white-space: nowrap;        /* Prevents the text from wrapping to the next line */
+  overflow-x: auto;           /* Enables horizontal scrolling if content overflows */
+}
+
+.projectContainer {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  margin-right: 20px;
+  width: 230px;
+  overflow-y: auto;
+
+  background-color: #eee;
+  border-radius: 8px; /* Rounded corners */
+  padding: 20px; /* Space inside the container */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), /* Subtle shadow for the lifted effect */
+  0 10px 15px rgba(0, 0, 0, 0.1); /* Additional shadow for depth */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.projectButtons {
+  display: flex;
+  flex-direction: column;
+}
+
+/* *********************************************************** */
+
+.todoItem {
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  margin-bottom: 10px;
+  padding: 15px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  width: 100%;
+  height: 50px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for hover effect */
+
+}
+
+.todoItem:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+.priorityMark:hover {
+  background-color: #333;
+  color: red;
+}
+
+.itemContainer {
+  background-color: #eee;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.toggleTodo {
+  background-color: #eee;
+  border-radius: 0 0 8px 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.description {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.notes {
+  width: 80%;
+  padding: 5px;
+  resize: vertical;
+  /* Allows users to resize the textarea vertically */
+  margin: 5px 15px 15px 15px;
+}
+
+.priorityMark,
+.checkbox {
+  color: red;
+}
+
+.projectTitleSelected {
+  padding: 10px;
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 600;
+  color: #333;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+
+  white-space: nowrap;        /* Prevents the text from wrapping to the next line */
+  overflow-x: auto;   
+}
+
+.removeBtn {
+  margin-right: 20px;
+}
